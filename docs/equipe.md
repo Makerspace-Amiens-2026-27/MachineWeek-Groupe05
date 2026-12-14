@@ -19,8 +19,10 @@ title: Équipe et rôles
 
 | Membre | Formation | Compte GitHub |
 |---|---|---|
-| Prénom Nom | … | [@pseudo](https://github.com/pseudo) |
-| Prénom Nom | … | [@pseudo](https://github.com/pseudo) |
+| Arthur Boullenger | Agritec | [@boubouleboubs](https://github.com/pseudo) |
+| Florentin Roussel | Agritec | [@Floflo80-Unilasalle](https://github.com/pseudo) |
+| Raphael Gueriel | Agritec | [@rapha-prog](https://github.com/pseudo) |
+| Rémi Duriez | Agritec | [@Rémi-Duriez](https://github.com/pseudo) |
 
 ## Rôles
 
@@ -35,11 +37,11 @@ title: Équipe et rôles
 
 | Rôle | Responsable | Backup | Ce qu'il couvre |
 |---|---|---|---|
-| Mécanique / CAO | … | … | Conception, impression, assemblage |
-| Électronique | … | … | Schéma, câblage, PCB |
-| Logiciel / firmware | … | … | Code embarqué, tests logiciels |
-| Coordination documentation | … | … | Cohérence du site, structure, relecture finale |
-| Coordination / planning | … | … | Suivi des délais, animation des réunions |
+| Mécanique / CAO | Arthur | Florentin | Conception, impression, assemblage |
+| Électronique | Titouan | Rémi | Schéma, câblage, PCB |
+| Logiciel / firmware | Rémi | Titouan | Code embarqué, tests logiciels |
+| Coordination documentation | Florentin | Raphael | Cohérence du site, structure, relecture finale |
+| Coordination / planning | Raphael | Florentin | Suivi des délais, animation des réunions |
 
 ## Fonctionnement
 
