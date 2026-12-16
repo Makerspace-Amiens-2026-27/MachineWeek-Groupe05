@@ -11,7 +11,7 @@ nav_order: 1
 
 Avant de commencer nos travaux, nous avons réalisé une inspection de la fraiseuse CNC afin de vérifier son état général et de nous assurer de son bon fonctionnement.
 
-<img src="Axes.jpg"
+<img src="../assets/images/Axes.jpg"
      alt="Axe"
      style="width: 500px;">
 
@@ -33,7 +33,7 @@ Avant de commencer nos travaux, nous avons réalisé une inspection de la fraise
 
 </div>
 
-<img src="FixationX.jpg"
+<img src="../assets/images/FixationX.jpg"
      alt="Fixation"
      style="width: 500px;">
 
@@ -47,10 +47,9 @@ La vis de fixation de l'axe X s'est complètement dévissée. L'axe s'est alors 
 
 Cet incident a mis en évidence l'importance de vérifier les fixations mécaniques avant chaque utilisation de la machine.
 
-<img src="Axeretire.jpeg"
+<img src="../assets/images/Axeretire.jpeg"
      alt="Axe"
      style="width: 500px;">
-
 
 <div style="border: 1px solid #f0d66b; border-left: 5px solid #e5b900; border-radius: 6px; padding: 15px; margin: 20px 0; background-color: #fff;">
 

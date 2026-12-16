@@ -13,7 +13,7 @@ Après l'inspection et la remise en état de la machine, nous avons commencé à
 
 Cette machine fonctionne grâce à trois axes de déplacement, appelés X, Y et Z. Ces trois axes permettent de positionner la fraise avec précision afin de réaliser différentes opérations.
 
-<iframe src="{{ '/assets/models/fraiseuse-traceuse-3d.html' | relative_url }}"
+<iframe src="{{ '/assets/models/fraiseuse-accueil-3d.html' | relative_url }}"
   title="Fraiseuse CNC équipée d’un porte-crayon"
   style="width:100%;height:600px;border:0;border-radius:12px"
   loading="lazy"></iframe>
@@ -96,8 +96,7 @@ M5
 </code>
 </pre>
 
-<video src="1utilisation.mp4" controls title="Première utilisation" style="width: 100%;"></video>
-<video src="docs\assets\images\1utilisation.mp4" controls title="Première utilisation" style="width: 100%;"></video>
+<video controls src="../assets/videos/utilisation.mp4" title="Première utilisation" style="width: 100%; max-width: 700px; height: auto;"></video>
 
 ## Bilan de la première utilisation
 

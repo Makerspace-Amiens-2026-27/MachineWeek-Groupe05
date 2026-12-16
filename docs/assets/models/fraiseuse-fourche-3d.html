@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Fraiseuse CNC convertie en manipulateur à fourche — modèle 3D</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<style>
+:root{--ink:#18222c;--mut:#566474;--card:rgba(255,255,255,.88);--line:rgba(24,34,44,.16);--acc:#0b7d78;--accink:#fff}
+@media (prefers-color-scheme:dark){:root{--ink:#eaf0f5;--mut:#9fadbb;--card:rgba(28,36,45,.9);--line:rgba(255,255,255,.18);--acc:#4fd1c5;--accink:#0b1a19}}
+html,body{height:100%;margin:0;background:transparent;color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif}
+#app{position:relative;height:100%;min-height:420px;overflow:hidden}
+canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.ro{position:absolute;left:12px;top:12px;font-size:13px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 10px;max-width:calc(100% - 24px)}
+.bar{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:calc(100% - 24px);padding:6px 8px;background:var(--card);border:1px solid var(--line);border-radius:12px;font-size:13px}
+.bar button{font:inherit;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:8px;padding:5px 10px;cursor:pointer}
+.bar button:hover{border-color:var(--acc)}.bar button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.bar button.on{background:var(--acc);border-color:var(--acc);color:var(--accink)}
+#labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}#labels.off{display:none}
+.lb{position:absolute;left:0;top:0;white-space:nowrap;font-size:12px;line-height:1;padding:5px 9px;border-radius:7px;background:var(--card);border:1px solid var(--line)}
+.lb::before{content:"";position:absolute;top:50%;width:16px;height:1px;background:var(--acc)}
+.lb::after{content:"";position:absolute;top:50%;width:7px;height:7px;margin-top:-3px;border-radius:50%;background:var(--acc)}
+.lb.r::before{left:-16px}.lb.r::after{left:-20px}.lb.l::before{right:-16px}.lb.l::after{right:-20px}
+</style>
+</head>
+<body>
+<div id="app">
+  <canvas id="c" role="img" aria-label="Fraiseuse CNC équipée d’un module fourche à palette qui déplace une palette"></canvas>
+  <div id="labels"></div>
+  <div class="ro" id="ro"></div>
+  <div class="bar">
+    <button id="play" class="on">Pause</button>
+    <button id="lab" class="on">Étiquettes</button>
+    <button data-v="0">Vue 3/4</button><button data-v="1">Face</button><button data-v="2">Côté</button><button data-v="3">Dessus</button>
+  </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+var T=THREE,app=document.getElementById("app"),cv=document.getElementById("c");
+var R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+R.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
+var S=new T.Scene(),cam=new T.PerspectiveCamera(35,1,1,500);
+S.add(new T.HemisphereLight(0xffffff,0x8791a0,.9));
+var sun=new T.DirectionalLight(0xffffff,.85);sun.position.set(30,60,40);sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.0006;
+var sc=sun.shadow.camera;sc.left=-50;sc.right=50;sc.top=50;sc.bottom=-50;sc.near=10;sc.far=180;S.add(sun);
+var fill=new T.DirectionalLight(0xbcd0ff,.35);fill.position.set(-40,20,-20);S.add(fill);
+var floor=new T.Mesh(new T.PlaneGeometry(400,400),new T.ShadowMaterial({opacity:.22}));
+floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;S.add(floor);
+
+function M(c,m,r){return new T.MeshStandardMaterial({color:c,metalness:m,roughness:r})}
+var alu=M(0xc4c9d0,.35,.45),blk=M(0x24282e,.2,.6),steel=M(0xe3e6ea,.6,.3),mot=M(0x2d323a,.3,.5),
+    pla=M(0xe8590c,.05,.55),wood=M(0xc9a06b,0,.85),cargo=M(0x2f80ed,.05,.55);
+function box(w,h,d,mat,x,y,z,p){var m=new T.Mesh(new T.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;(p||S).add(m);return m}
+function cyl(rt,rb,h,mat,x,y,z,p,ax){var m=new T.Mesh(new T.CylinderGeometry(rt,rb,h,28),mat);m.position.set(x,y,z);
+  if(ax==="x")m.rotation.z=Math.PI/2;if(ax==="z")m.rotation.x=Math.PI/2;m.castShadow=m.receiveShadow=true;(p||S).add(m);return m}
+
+/* Base + plateau mobile (axe Y) */
+[-16.5,16.5].forEach(function(x){box(3,3,34,alu,x,2.1,0);cyl(1.2,1.2,.6,blk,x,.3,-15);cyl(1.2,1.2,.6,blk,x,.3,15)});
+[-15.5,15.5].forEach(function(z){box(30,3,3,alu,0,2.1,z)});
+[-17.6,17.6].forEach(function(z){box(36,3,1.2,blk,0,2.1,z)});
+[-8,8].forEach(function(x){cyl(.4,.4,34,steel,x,3.95,0,null,"z")});
+cyl(.4,.4,34,steel,0,4,0,null,"z");
+var motY=box(4.2,4.2,4.2,mot,0,4,-20.4);
+var bed=new T.Group();S.add(bed);
+var bedMesh=box(30,1.2,20,alu,0,5,0,bed);
+[-12.5,-6.25,0,6.25,12.5].forEach(function(x){box(.35,.04,19.8,blk,x,5.6,0,bed)});
+
+/* Portique (axe X) */
+[-16.5,16.5].forEach(function(x){box(2.4,21.4,6,blk,x,14.3,-8)});
+var beam=box(30.6,8,2,alu,0,19.5,-8);
+[17.5,21.5].forEach(function(y){cyl(.4,.4,30.6,steel,0,y,-6.6,null,"x")});
+cyl(.35,.35,30.6,steel,0,19.5,-6.65,null,"x");
+var motX=box(4.2,4.2,4.2,mot,19.9,19.5,-6.6);
+
+/* Chariot X + axe Z (la broche est retirée) */
+var xc=new T.Group();S.add(xc);
+box(8,11,1,blk,0,19.5,-5.6,xc);
+box(7,16,1,alu,0,19,-4.6,xc);
+[-2.4,2.4].forEach(function(x){cyl(.3,.3,14.4,steel,x,19,-3.8,xc)});
+box(4.2,4.2,4.2,mot,0,29.1,-4.6,xc);
+var zc=new T.Group();xc.add(zc);
+var zPlate=box(7,8,1,blk,0,18.5,-3,zc);
+
+/* Module fourche à palette imprimé en 3D : fixe, aucune rotation */
+var fr=new T.Group();zc.add(fr);
+[-4.6,4.6].forEach(function(x){box(1,9,1,pla,x,13.5,-2,fr)});
+box(10.2,1,1,pla,0,17.5,-2,fr);
+var frame=box(10.2,1.4,1.2,pla,0,9,-1.4,fr);
+[-.8,.8].forEach(function(x){box(.3,1.6,1,pla,x,18.5,-2,fr)});
+cyl(.25,.25,2.2,steel,0,18.7,-2,fr,"x");
+var forkL;
+[-2.15,2.15].forEach(function(x){
+  var g=new T.BoxGeometry(1.4,.8,9),p=g.attributes.position;
+  for(var i=0;i<p.count;i++)if(p.getZ(i)>3.4){if(p.getY(i)>0)p.setY(i,-.15);p.setX(i,p.getX(i)*.65)}
+  g.computeVertexNormals();var m=new T.Mesh(g,pla);m.position.set(x,9,3.7);m.castShadow=m.receiveShadow=true;fr.add(m);if(!forkL)forkL=m;
+  box(1.9,1.8,1.6,pla,x,9,-.9,fr);cyl(.2,.2,2.7,steel,x,9.7,-.9,fr,"x")});
+
+/* Mini-palette + colis */
+var pal=new T.Group();S.add(pal);
+[-4.3,0,4.3].forEach(function(x){box(1.4,1.8,8,wood,x,.9,0,pal)});
+[-3,-1,1,3].forEach(function(z){box(10,.6,1.6,wood,0,2.1,z,pal)});
+box(6,4,5,cargo,0,4.4,0,pal);
+
+/* Caméra */
+var tgt=new T.Vector3(0,10,3),th=.62,ph=1.1,rad=60,gth=th,gph=ph,grad=rad,aspect=1;
+function placeCam(){var r=rad*Math.max(1,1.3/aspect);cam.position.set(tgt.x+r*Math.sin(ph)*Math.sin(th),tgt.y+r*Math.cos(ph),tgt.z+r*Math.sin(ph)*Math.cos(th));cam.lookAt(tgt)}
+var VIEWS=[[.62,1.1,60],[0,1.38,58],[Math.PI/2,1.38,60],[0,.1,70]],ptrs={},pd=0;
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function pinch(){var k=Object.keys(ptrs);if(k.length<2)return 0;var a=ptrs[k[0]],b=ptrs[k[1]];return Math.hypot(a[0]-b[0],a[1]-b[1])}
+cv.addEventListener("pointerdown",function(e){try{cv.setPointerCapture(e.pointerId)}catch(_){}ptrs[e.pointerId]=[e.clientX,e.clientY];pd=pinch()});
+cv.addEventListener("pointermove",function(e){var p=ptrs[e.pointerId];if(!p)return;var n=Object.keys(ptrs).length,dx=e.clientX-p[0],dy=e.clientY-p[1];ptrs[e.pointerId]=[e.clientX,e.clientY];
+  if(n===1){gth-=dx*.008;gph=clamp(gph-dy*.008,.05,1.52)}else if(n===2){var d=pinch();if(pd&&d)grad=clamp(grad*pd/d,25,140);pd=d}});
+function up(e){delete ptrs[e.pointerId];pd=0}cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
+
+/* Séquence : approche, levage, translation, dépose, retrait */
+var PHS=[["approach",2.2,"1 · Approche : le plateau avance, les fourches entrent dans la palette"],["lift",1.4,"2 · Levage : l’axe Z monte"],
+ ["move",3.2,"3 · Transport : l’axe X déplace la palette"],["lower",1.2,"4 · Dépose : l’axe Z descend"],
+ ["withdraw",2.2,"5 · Retrait : le plateau recule, les fourches sortent"],["pause",.9,"Prêt pour le cycle suivant"]];
+var pi=0,pt=0,bz=9.5,lift=0,fx=-7,px=-7,dir=1,spd=1,playing=true,BZ0=9.5,BZ1=2.2,LIFT=3,X=7;
+function ease(k){return k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2}
+function step(dt){if(!playing)return;pt+=dt*spd;var n=PHS[pi][0],k=Math.min(pt/PHS[pi][1],1),e=ease(k);
+  if(n==="approach")bz=BZ0+(BZ1-BZ0)*e;else if(n==="lift")lift=LIFT*e;
+  else if(n==="move"){fx=-dir*X+2*dir*X*e;px=fx}
+  else if(n==="lower")lift=LIFT*(1-e);else if(n==="withdraw")bz=BZ1+(BZ0-BZ1)*e;
+  if(k>=1){pi=(pi+1)%PHS.length;pt=0;if(pi===0)dir=-dir}}
+
+/* Étiquettes */
+var lbEl=document.getElementById("labels"),V=new T.Vector3();
+function wp(o,dx,dy,dz){return function(){return o.getWorldPosition(new T.Vector3()).add(new T.Vector3(dx||0,dy||0,dz||0))}}
+var LB=[["Module fourche imprimé en 3D (fixe, sans rotation)",wp(frame,0,3,0),"l"],["Fourches",wp(forkL,0,0,3),"r"],
+ ["Palette + colis",wp(pal,4,4,0),"r"],["Axe Z : levage",wp(zPlate,0,3,0),"l"],["Axe X : translation",wp(beam,-9,2,0),"l"],
+ ["Axe Y : plateau mobile",function(){return bed.localToWorld(new T.Vector3(15,.6,9))},"r"],["Moteurs pas à pas",wp(motX),"r"]
+].map(function(l){var d=document.createElement("div");d.className="lb "+l[2];d.textContent=l[0];lbEl.appendChild(d);return{el:d,fn:l[1],side:l[2]}});
+function updLabels(w,h){if(lbEl.classList.contains("off"))return;LB.forEach(function(l){var v=l.fn().project(cam),x=(v.x*.5+.5)*w,y=(-v.y*.5+.5)*h;
+  l.el.style.transform="translate("+Math.round(x)+"px,"+Math.round(y)+"px) translate("+(l.side==="r"?"22px":"calc(-100% - 22px)")+",-50%)"})}
+
+var ro=document.getElementById("ro"),playB=document.getElementById("play"),labB=document.getElementById("lab");
+playB.onclick=function(){playing=!playing;playB.textContent=playing?"Pause":"Lecture";playB.classList.toggle("on",playing)};
+labB.onclick=function(){var off=lbEl.classList.toggle("off");labB.classList.toggle("on",!off)};
+if(app.clientWidth<700){lbEl.classList.add("off");labB.classList.remove("on")}
+Array.prototype.forEach.call(document.querySelectorAll("[data-v]"),function(b){b.onclick=function(){var v=VIEWS[+b.dataset.v];gth=v[0];gph=v[1];grad=v[2]}});
+function rs(){var w=app.clientWidth,h=app.clientHeight;R.setSize(w,h,false);aspect=w/h;cam.aspect=aspect;cam.updateProjectionMatrix()}
+if(window.ResizeObserver)new ResizeObserver(rs).observe(app);else window.addEventListener("resize",rs);rs();
+
+var vis=true;if(window.IntersectionObserver)new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(cv);
+var t0=performance.now(),last="";
+function loop(now){var dt=Math.min((now-t0)/1000,.05);t0=now;
+  if(vis){step(dt);
+    xc.position.x=fx;bed.position.z=bz;zc.position.y=-2.5+lift;
+    pal.position.set(px,5.6+Math.max(0,lift-.5),bz+4);
+    th+=(gth-th)*.14;ph+=(gph-ph)*.14;rad+=(grad-rad)*.14;placeCam();R.render(S,cam);updLabels(app.clientWidth,app.clientHeight);
+    var t=PHS[pi][2];if(t!==last){ro.textContent=t;last=t}}
+  requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
