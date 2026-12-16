@@ -7,20 +7,46 @@ permalink: /
 
 # Projet Fraise
 
-{: .a_modifier }
-> Modifier le texte ci dessus en fonction du projet.
+## Bienvenue sur notre projet !
 
-Décrivez ici en quelques lignes l'objectif de votre projet. Quel est son but ?
-À qui est-il destiné ? Quel problème cherche-t-il à résoudre ?
+Nous sommes une équipe de 5 étudiants en Bachelor Agritec. Dans le cadre de notre formation, nous participons à une semaine de projet au MakerSpace Amiens, aux côtés d'étudiants en Bachelor de UniLaSalle.
 
-[Notre repo GitHub]({{ site.gh_edit_repository }}){: .btn .btn-primary .fs-5 .mb-4 .mb-md-0 .mr-2 }
-[Notre projet sur Onshape](https://cad.onshape.com/){: .btn .fs-5 .mb-4 .mb-md-0 }
+<div style="border: 1px solid #f0d66b; border-left: 5px solid #e5b900; border-radius: 6px; padding: 15px; margin: 20px 0; background-color: #fff;">
 
-{: .a_modifier }
-> Remplacez le lien du bouton « Onshape » par le lien de partage de votre document.
-> Le bouton « repo GitHub » utilise l'adresse renseignée dans `docs/_config.yml`.
+  <p style="color: #c9a500; font-weight: bold; margin: 0 0 8px 0;">
+    Objectif global
+  </p>
+
+  <p style="margin: 0;">
+    Durant cette semaine, nous travaillons autour de la fabrication numérique et de la programmation d'une fraiseuse à commande numérique (CNC).
+    </p>
+    <p style="margin: 0;">
+    Notre mission est de découvrir le fonctionnement de cette machine, d'apprendre à la maîtriser et de concevoir une nouvelle application en détournant son utilisation initiale.
+  </p>
+
+</div>
+
+À travers ce projet, nous mettons en commun nos compétences, nos idées et notre créativité pour concevoir un prototype fonctionnel.
+
+Sur cette page, vous pourrez suivre notre démarche, découvrir nos objectifs, notre équipe, les différentes étapes de réalisation ainsi que le résultat final.
+
+[Notre dépôt GitHub]({{ site.gh_edit_repository }}){: .btn .btn-primary .fs-5 .mb-4 .mb-md-0 .mr-2 }
+[Les consignes et étapes du projet](https://doc.makerspace-amiens.fr/workshops/machine-week/){: .btn .fs-5 .mb-4 .mb-md-0 }
+
+
+
 
 ## Le projet en 3D
+
+<iframe src="{{ '/assets/models/fraiseuse-traceuse-3d.html' | relative_url }}"
+  title="Fraiseuse CNC équipée d’un porte-crayon"
+  style="width:100%;height:600px;border:0;border-radius:12px"
+  loading="lazy"></iframe>
+
+<iframe src="{{ '/assets/models/fraiseuse-accueil-3d.html' | relative_url }}"
+  title="Fraiseuse CNC équipée d’un porte-crayon"
+  style="width:100%;height:600px;border:0;border-radius:12px"
+  loading="lazy"></iframe>
 
 {% include model3d.html src="assets/models/Otto.glb" alt="Modèle 3D du robot Otto" %}
 
@@ -48,3 +74,6 @@ Décrivez ici en quelques lignes l'objectif de votre projet. Quel est son but ?
 > - moins de **25 Mo** (exportez en 720p, par exemple avec HandBrake).
 >
 > Voir [Créer le poster et la vidéo de présentation](https://doc.makerspace-amiens.fr/workshops/methodologie-de-projet/tutorials/poster-video-presentation/).
+
+
+[Les consignes et étapes du projet](LIEN_ONSHAPE){: .btn .fs-5 .mb-4 .mb-md-0 }

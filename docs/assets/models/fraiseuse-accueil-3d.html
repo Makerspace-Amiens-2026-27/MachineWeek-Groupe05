@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Fraiseuse CNC — animation d’accueil</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<style>
+html,body{height:100%;margin:0;background:transparent;overflow:hidden}
+canvas{display:block;width:100%;height:100%;touch-action:pan-y}
+</style>
+</head>
+<body>
+<canvas id="c" role="img" aria-label="Fraiseuse CNC en train de creuser des rainures dans un bloc de bois"></canvas>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+var T=THREE,cv=document.getElementById("c");
+var R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+R.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
+var S=new T.Scene(),cam=new T.PerspectiveCamera(35,1,1,500);
+S.add(new T.HemisphereLight(0xffffff,0x8791a0,.85));
+var sun=new T.DirectionalLight(0xffffff,.9);sun.position.set(26,60,36);sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.0006;
+var sc=sun.shadow.camera;sc.left=-50;sc.right=50;sc.top=50;sc.bottom=-50;sc.near=10;sc.far=180;S.add(sun);
+var fill=new T.DirectionalLight(0xbcd0ff,.35);fill.position.set(-40,20,-20);S.add(fill);
+var floor=new T.Mesh(new T.PlaneGeometry(400,400),new T.ShadowMaterial({opacity:.22}));
+floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;S.add(floor);
+
+function M(c,m,r){return new T.MeshStandardMaterial({color:c,metalness:m,roughness:r})}
+var alu=M(0xc4c9d0,.35,.45),blk=M(0x24282e,.2,.6),steel=M(0xe3e6ea,.6,.3),mot=M(0x2d323a,.3,.5),spm=M(0x949aa4,.5,.4);
+function box(w,h,d,mat,x,y,z,p){var m=new T.Mesh(new T.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;(p||S).add(m);return m}
+function cyl(rt,rb,h,mat,x,y,z,p,ax,seg){var m=new T.Mesh(new T.CylinderGeometry(rt,rb,h,seg||32),mat);m.position.set(x,y,z);
+  if(ax==="x")m.rotation.z=Math.PI/2;if(ax==="z")m.rotation.x=Math.PI/2;m.castShadow=m.receiveShadow=true;(p||S).add(m);return m}
+
+/* Base (axe Y) */
+[-16.5,16.5].forEach(function(x){box(3,3,34,alu,x,2.1,0);cyl(1.2,1.2,.6,blk,x,.3,-15);cyl(1.2,1.2,.6,blk,x,.3,15)});
+[-15.5,15.5].forEach(function(z){box(30,3,3,alu,0,2.1,z)});
+[-17.6,17.6].forEach(function(z){box(36,3,1.2,blk,0,2.1,z)});
+[-8,8].forEach(function(x){cyl(.4,.4,34,steel,x,3.95,0,null,"z")});
+cyl(.4,.4,34,steel,0,4,0,null,"z");
+box(4.2,4.2,4.2,mot,0,4,-20.4);
+
+/* Plateau mobile + bloc de bois (2,2 cm d'épaisseur) bridé par 2 brides */
+var bed=new T.Group();S.add(bed);
+box(30,1.2,20,alu,0,5,0,bed);
+[-12.5,-6.25,0,6.25,12.5].forEach(function(x){box(.35,.04,19.8,blk,x,5.6,0,bed)});
+var TOP=7.8;
+box(18,2.18,12.6,M(0xa87a46,0,.9),0,6.69,0,bed);
+[-1,1].forEach(function(s){box(.8,2.6,4,blk,s*10.3,6.9,0,bed);box(1.9,.4,4,blk,s*9.4,TOP+.2,0,bed);cyl(.3,.3,.5,steel,s*9.7,TOP+.6,0,bed)});
+
+/* Surface de la pièce = champ de hauteurs que la fraise creuse réellement */
+var NX=200,NZ=140,W=18,H=12.6,cx=W/NX,cz=H/NZ,NV=(NX+1)*(NZ+1),GR=.3,DP=.35;
+var hh=new Float32Array(NV),pos=new Float32Array(NV*3),nor=new Float32Array(NV*3),col=new Float32Array(NV*3),base=new Float32Array(NV*3);
+var idx=new Uint16Array(NX*NZ*6),k=0;
+for(var iz=0;iz<=NZ;iz++)for(var ix=0;ix<=NX;ix++){
+  var i=iz*(NX+1)+ix,u=-W/2+ix*cx,v=-H/2+iz*cz;
+  pos[i*3]=u;pos[i*3+2]=v;
+  var g=.9+.1*Math.sin(v*11+Math.sin(u*.6)*1.6)+.03*Math.sin(v*37+u*.3);
+  base[i*3]=.82*g;base[i*3+1]=.62*g;base[i*3+2]=.38*g;
+  if(ix<NX&&iz<NZ){var a=i,b=i+1,c=i+NX+1,d=c+1;idx[k++]=a;idx[k++]=c;idx[k++]=b;idx[k++]=b;idx[k++]=c;idx[k++]=d}
+}
+var geo=new T.BufferGeometry(),aP=new T.BufferAttribute(pos,3),aN=new T.BufferAttribute(nor,3),aC=new T.BufferAttribute(col,3);
+[aP,aN,aC].forEach(function(a){a.setUsage(T.DynamicDrawUsage)});
+geo.setIndex(new T.BufferAttribute(idx,1));geo.setAttribute("position",aP);geo.setAttribute("normal",aN);geo.setAttribute("color",aC);
+var wood=new T.Mesh(geo,new T.MeshStandardMaterial({vertexColors:true,roughness:.85,metalness:0}));
+wood.position.y=TOP;wood.receiveShadow=true;wood.frustumCulled=false;bed.add(wood);
+function resetSurface(){hh.fill(0);col.set(base);for(var i=0;i<NV;i++){pos[i*3+1]=0;nor[i*3]=0;nor[i*3+1]=1;nor[i*3+2]=0}aP.needsUpdate=aN.needsUpdate=aC.needsUpdate=true}
+resetSurface();
+var bx0,bx1,bz0,bz1;
+function carve(u,v){
+  var x0=Math.max(0,Math.floor((u-GR-.12+W/2)/cx)),x1=Math.min(NX,Math.ceil((u+GR+.12+W/2)/cx)),
+      z0=Math.max(0,Math.floor((v-GR-.12+H/2)/cz)),z1=Math.min(NZ,Math.ceil((v+GR+.12+H/2)/cz));
+  for(var iz=z0;iz<=z1;iz++)for(var ix=x0;ix<=x1;ix++){
+    var du=-W/2+ix*cx-u,dv=-H/2+iz*cz-v,t=(GR-Math.sqrt(du*du+dv*dv))/.1;if(t<=0)continue;if(t>1)t=1;
+    var h=-DP*t,i=iz*(NX+1)+ix;
+    if(h<hh[i]){hh[i]=h;pos[i*3+1]=h;var f=1-.45*(-h/DP);col[i*3]=base[i*3]*f;col[i*3+1]=base[i*3+1]*f;col[i*3+2]=base[i*3+2]*f}}
+  bx0=bx0===undefined?x0:Math.min(bx0,x0);bx1=bx1===undefined?x1:Math.max(bx1,x1);
+  bz0=bz0===undefined?z0:Math.min(bz0,z0);bz1=bz1===undefined?z1:Math.max(bz1,z1);
+}
+function flush(){
+  if(bx0===undefined)return;
+  for(var iz=Math.max(0,bz0-1);iz<=Math.min(NZ,bz1+1);iz++)for(var ix=Math.max(0,bx0-1);ix<=Math.min(NX,bx1+1);ix++){
+    var i=iz*(NX+1)+ix,l=ix>0?i-1:i,r=ix<NX?i+1:i,up=iz>0?i-NX-1:i,dn=iz<NZ?i+NX+1:i;
+    var dx=(hh[r]-hh[l])/(((ix<NX?ix+1:ix)-(ix>0?ix-1:ix))*cx),dz=(hh[dn]-hh[up])/(((iz<NZ?iz+1:iz)-(iz>0?iz-1:iz))*cz);
+    var n=Math.sqrt(dx*dx+dz*dz+1);nor[i*3]=-dx/n;nor[i*3+1]=1/n;nor[i*3+2]=-dz/n}
+  aP.needsUpdate=aN.needsUpdate=aC.needsUpdate=true;bx0=bx1=bz0=bz1=undefined}
+
+/* Portique (axe X) */
+[-16.5,16.5].forEach(function(x){box(2.4,21.4,6,blk,x,14.3,-8)});
+box(30.6,8,2,alu,0,19.5,-8);
+[17.5,21.5].forEach(function(y){cyl(.4,.4,30.6,steel,0,y,-6.6,null,"x")});
+cyl(.35,.35,30.6,steel,0,19.5,-6.65,null,"x");
+box(4.2,4.2,4.2,mot,19.9,19.5,-6.6);
+
+/* Chariot X + axe Z */
+var xc=new T.Group();S.add(xc);
+box(8,11,1,blk,0,19.5,-5.6,xc);
+box(7,16,1,alu,0,19,-4.6,xc);
+[-2.4,2.4].forEach(function(x){cyl(.3,.3,14.4,steel,x,19,-3.8,xc)});
+box(4.2,4.2,4.2,mot,0,29.1,-4.6,xc);
+
+/* Chariot Z : broche + pince + fraise à goujures hélicoïdales */
+var zc=new T.Group();xc.add(zc);
+box(7,8,1,blk,0,18.5,-3,zc);
+cyl(2.7,2.7,5,blk,0,18.5,0,zc);
+cyl(2.3,2.3,10,spm,0,19.2,0,zc);
+[16.5,18,21.5,23].forEach(function(y){cyl(2.36,2.36,.35,blk,0,y,0,zc)});
+cyl(2.35,2.35,1.6,blk,0,25,0,zc);
+cyl(1.5,1.5,3.6,steel,0,12.4,0,zc);
+cyl(1.5,.8,2,M(0xb9bec6,.6,.35),0,9.6,0,zc);
+var bit=new T.Group();bit.position.set(0,6.94,0);zc.add(bit);
+cyl(.3,.3,2.6,M(0xd4a62a,.75,.28),0,0,0,bit,null,24);
+cyl(.3,.3,.04,M(0xf0d27a,.8,.2),0,-1.3,0,bit,null,24);
+[0,Math.PI].forEach(function(a0){
+  var cu=new T.Curve();cu.getPoint=function(t,o){o=o||new T.Vector3();var a=a0+t*Math.PI*4;return o.set(Math.cos(a)*.3,-1.3+t*2.6,Math.sin(a)*.3)};
+  var m=new T.Mesh(new T.TubeGeometry(cu,60,.07,6,false),M(0x2e2410,.3,.5));m.castShadow=true;bit.add(m)});
+cyl(.32,.32,1,steel,0,1.8,0,bit);
+
+/* Copeaux */
+var NP=200,cp=new Float32Array(NP*3).fill(-100),cvl=new Float32Array(NP*3),cl=new Float32Array(NP),ci=0;
+var cg=new T.BufferGeometry();cg.setAttribute("position",new T.BufferAttribute(cp,3));
+var chips=new T.Points(cg,new T.PointsMaterial({color:0xe9c88f,size:.32,sizeAttenuation:true}));chips.frustumCulled=false;S.add(chips);
+function emit(x,y,z){for(var n=0;n<3;n++){var i=ci,a=Math.random()*6.283,s=2+Math.random()*4;ci=(ci+1)%NP;
+  cp[i*3]=x;cp[i*3+1]=y;cp[i*3+2]=z;cvl[i*3]=Math.cos(a)*s;cvl[i*3+1]=3+Math.random()*5;cvl[i*3+2]=Math.sin(a)*s;cl[i]=.5+Math.random()*.6}}
+function chipsStep(dt){for(var i=0;i<NP;i++){if(cl[i]<=0)continue;cl[i]-=dt;
+  if(cl[i]<=0){cp[i*3+1]=-100;continue}
+  cvl[i*3+1]-=30*dt;cp[i*3]+=cvl[i*3]*dt;cp[i*3+1]+=cvl[i*3+1]*dt;cp[i*3+2]+=cvl[i*3+2]*dt;
+  if(cp[i*3+1]<TOP+.05){cp[i*3+1]=TOP+.05;cvl[i*3]=cvl[i*3+1]=cvl[i*3+2]=0}}
+  cg.attributes.position.needsUpdate=true}
+
+/* Caméra : léger balancement autour de la machine */
+var tgt=new T.Vector3(0,12,-1),aspect=1;
+function placeCam(t){var th=.55+.5*Math.sin(t*.12),ph=1.08+.05*Math.sin(t*.09),r=64*Math.max(1,1.3/aspect);
+  cam.position.set(tgt.x+r*Math.sin(ph)*Math.sin(th),tgt.y+r*Math.cos(ph),tgt.z+r*Math.sin(ph)*Math.cos(th));cam.lookAt(tgt)}
+
+/* Tracés (cm) */
+function dens(V,n){var o=[];for(var i=0;i<V.length-1;i++)for(var j=0;j<n;j++){var t=j/n;o.push([V[i][0]+(V[i+1][0]-V[i][0])*t,V[i][1]+(V[i+1][1]-V[i][1])*t])}o.push(V[V.length-1]);return o}
+var D=[
+ function(){var V=[];for(var i=0;i<=5;i++){var a=-Math.PI/2+i*4*Math.PI/5;V.push([Math.cos(a)*5.4,Math.sin(a)*5.4])}return dens(V,110)},
+ function(){var o=[];for(var i=0;i<=700;i++){var t=i/700*Math.PI,r=5.4*Math.cos(3*t);o.push([r*Math.cos(t),r*Math.sin(t)])}return o},
+ function(){var o=[];for(var i=0;i<=800;i++){var t=i/800,r=5.4*t,a=t*8*Math.PI;o.push([r*Math.cos(a),r*Math.sin(a)])}return o},
+ function(){var o=[],Rr=5,r=3,d=4,kk=(Rr-r)/r;for(var i=0;i<=1200;i++){var t=i/1200*6*Math.PI;o.push([.88*((Rr-r)*Math.cos(t)+d*Math.cos(kk*t)),.88*((Rr-r)*Math.sin(t)-d*Math.sin(kk*t))])}return o}
+];
+var DUR={move:1.2,down:.5,draw:18,up:.5,hold:2.6},spd=1.6,di=0,P=D[0]();
+var ph_="move",pt=0,lift=2,from={u:0,v:0},cur={u:0,v:0},last=null,SHIFT=1.81;
+function ease(k){return k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2}
+function go(p){ph_=p;pt=0;if(p==="move")from={u:cur.u,v:cur.v};if(p==="draw")last={u:cur.u,v:cur.v}}
+function next(){resetSurface();di=(di+1)%D.length;P=D[di]();go("move")}
+function step(dt){
+  pt+=dt*spd;var k=Math.min(pt/DUR[ph_],1);
+  if(ph_==="move"){var e=ease(k);cur.u=from.u+(P[0][0]-from.u)*e;cur.v=from.v+(P[0][1]-from.v)*e;lift=2;if(k>=1)go("down")}
+  else if(ph_==="down"){lift=2*(1-k);if(k>=1)go("draw")}
+  else if(ph_==="draw"){lift=0;var f=k*(P.length-1),i=Math.floor(f),a=P[i],b=P[Math.min(i+1,P.length-1)],r=f-i;
+    cur.u=a[0]+(b[0]-a[0])*r;cur.v=a[1]+(b[1]-a[1])*r;
+    var dd=Math.hypot(cur.u-last.u,cur.v-last.v),n=Math.max(1,Math.ceil(dd/.07));
+    for(var j=1;j<=n;j++)carve(last.u+(cur.u-last.u)*j/n,last.v+(cur.v-last.v)*j/n);
+    flush();emit(cur.u,TOP-.1,0);last={u:cur.u,v:cur.v};if(k>=1)go("up")}
+  else if(ph_==="up"){lift=2*k;if(k>=1)go("hold")}
+  else if(ph_==="hold"){lift=2;if(k>=1)next()}
+}
+
+function rs(){var w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);aspect=w/h;cam.aspect=aspect;cam.updateProjectionMatrix()}
+if(window.ResizeObserver)new ResizeObserver(rs).observe(cv);else window.addEventListener("resize",rs);rs();
+
+var vis=true;if(window.IntersectionObserver)new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(cv);
+var t0=performance.now(),clock=0;
+function loop(now){
+  var dt=Math.min((now-t0)/1000,.05);t0=now;
+  if(vis){clock+=dt;step(dt);chipsStep(dt);
+    xc.position.x=cur.u;bed.position.z=-cur.v;zc.position.y=SHIFT+lift;bit.rotation.y+=dt*28;
+    placeCam(clock);R.render(S,cam)}
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
