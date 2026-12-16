@@ -55,7 +55,7 @@ La fraise elle-même est entraînée en rotation par un petit moteur situé au-d
 
 Lors de la première utilisation, nous avons utilisé la fraiseuse avec la télécommande.
 
-Ensuite, nous avons utilisé la fraiseuse à l'aide d'instructions informatiques appelées G-code.
+Ensuite, nous avons utilisé la fraiseuse à l'aide d'instructions informatiques appelées G-code. Pour coder, nous avons utilisé Kiri:Moto
 
 Ce langage permet de transmettre à la machine les déplacements à effectuer sur les axes X, Y et Z, ainsi que les différentes commandes nécessaires à son fonctionnement.
 

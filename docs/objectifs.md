@@ -18,7 +18,10 @@ Nous avons choisi de détourner l'utilisation initiale d'une fraiseuse CNC afin 
 
 <p style="color: #c9a500; font-weight: bold; margin: 0 0 8px 0;">Machine utilisée</p>
 
-<p style="margin: 0;">Nous travaillons sur une fraiseuse CNC VEVOR 3018. Cette machine dispose de trois axes de déplacement (X, Y et Z), initialement conçus pour déplacer une broche de fraisage et réaliser des opérations d'usinage à partir d'instructions informatiques appelées G-code.</p>
+<p style="margin: 0;">
+Nous travaillons sur une fraiseuse CNC VEVOR 3018. Cette machine dispose de trois axes de déplacement (X, Y et Z), initialement conçus pour déplacer une broche de fraisage et réaliser des opérations d'usinage à partir d'instructions informatiques appelées G-code.
+<img src="assets/images/Fraiseorigine.jpeg" alt="Axe" style="width: 500px;">
+</p>
 
 </div>
 

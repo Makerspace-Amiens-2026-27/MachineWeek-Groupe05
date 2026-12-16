@@ -33,20 +33,8 @@ Sur cette page, vous pourrez suivre notre démarche, découvrir nos objectifs, n
 [Notre dépôt GitHub]({{ site.gh_edit_repository }}){: .btn .btn-primary .fs-5 .mb-4 .mb-md-0 .mr-2 }
 [Les consignes et étapes du projet](https://doc.makerspace-amiens.fr/workshops/machine-week/){: .btn .fs-5 .mb-4 .mb-md-0 }
 
+![Notre Logo](assets/images/Logo.png)
 
-
-
-## Le projet en 3D
-
-<iframe src="{{ '/assets/models/fraiseuse-traceuse-3d.html' | relative_url }}"
-  title="Fraiseuse CNC équipée d’un porte-crayon"
-  style="width:100%;height:600px;border:0;border-radius:12px"
-  loading="lazy"></iframe>
-
-<iframe src="{{ '/assets/models/fraiseuse-accueil-3d.html' | relative_url }}"
-  title="Fraiseuse CNC équipée d’un porte-crayon"
-  style="width:100%;height:600px;border:0;border-radius:12px"
-  loading="lazy"></iframe>
 
 {% include model3d.html src="assets/models/Otto.glb" alt="Modèle 3D du robot Otto" %}
 
