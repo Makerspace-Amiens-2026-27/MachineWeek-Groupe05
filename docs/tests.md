@@ -6,69 +6,68 @@ title: Tests et résultats
 
 # Tests et résultats
 
-{: .a_supprimer }
-> Cette page apporte la **preuve** que votre projet répond au cahier des charges.
-> Reprenez les critères de la page **Objectifs du projet** et écrivez un protocole
-> de test pour chacun, puis notez les résultats, **y compris les échecs**.
-> Voir [Documenter les tests et résultats](https://doc.makerspace-amiens.fr/workshops/methodologie-de-projet/tutorials/documenter-tests-resultats/).
+Après la conception des pièces sur Fusion 360, leur fabrication par impression 3D et la préparation du programme G-code avec Kiri:Moto, nous sommes passés à la phase de tests du mini-transpalette.
 
-## Synthèse
+## Vérification du montage
 
-{: .a_modifier }
-> Un tableau récapitulatif des critères testés. Exemple :
+Avant de lancer le programme, nous avons vérifié l'assemblage des différentes pièces imprimées en 3D.
 
-| Critère | Attendu | Mesuré | Validé |
-|---|---|---|---|
-| Taux de tri correct | ≥ 80 % sur 20 essais | 85 % | ✅ |
-| Autonomie sur batterie | ≥ 4 h | 3 h 30 | ❌ |
+Nous avons notamment contrôlé :
+- La fixation du module de déplacement sur la machine.
+- Le bon positionnement de la palette.
+- La stabilité de l'ensemble.
+- L'absence de gêne dans les déplacements de la machine.
 
-## Test : taux de tri correct
+<img src="assets/images/Transpaletteassemble.jpeg"
+     alt="Mesures"
+     style="width: 500px;">
 
-{: .a_modifier }
-> Exemple de protocole : dupliquez cette section pour chaque critère testé.
+## Tests des déplacements
 
-**Critère visé :** ≥ 80 % sur 20 essais (voir le cahier des charges).
+Nous avons ensuite testé les déplacements du mini-transpalette à partir du programme G-code.
 
-**Méthode :** déposer 20 déchets connus un par un, noter la catégorie détectée.
+Les essais avaient pour objectif de vérifier les différentes directions de déplacement prévues dans notre diagramme FAST :
 
-**Conditions :** éclairage de la salle d'exposition, température ambiante.
+- **Avant / arrière :** vérifier le déplacement longitudinal.
+- **Gauche / droite :** vérifier le déplacement latéral.
+- **Déplacement combiné :** vérifier la coordination des mouvements sur plusieurs axes, si nécessaire.
 
-| Essai | Déchet réel | Détection | Correct ? |
-|---|---|---|---|
-| 1 | Plastique | Plastique | ✅ |
-| 2 | Verre | Métal | ❌ |
-| … | … | … | … |
+Ces tests permettent de contrôler que les instructions du G-code correspondent bien aux mouvements attendus.
 
-**Résultat :**
+<video
+    controls
+    src="assets/videos/Videomarche.mp4"
+    title="Vidéo des déplacements"
+    style="width: 100%; max-width: 700px; height: auto; display: block; margin: auto;">
+</video>
 
-$$
-\tau = \frac{n_{\text{corrects}}}{n_{\text{essais}}} = \frac{17}{20} = 85\,\%
-$$
+## Test du transport d'objet
 
-Critère atteint. Les 3 erreurs concernent des bouteilles en verre teinté.
+Une fois les déplacements vérifiés, nous avons étudié la capacité du mini-transpalette à transporter un objet posé sur sa palette.
 
-## Test : autonomie sur batterie
+Ce test permet d'évaluer la stabilité de la charge pendant les déplacements et de vérifier que la conception mécanique répond à l'objectif initial du projet.
 
-{: .a_modifier }
-> Les formules s'écrivent en LaTeX entre `$$` : seules sur leur ligne (avec une
-> ligne vide avant et après) elles sont centrées, dans une phrase elles restent
-> dans le texte. Le `$` simple ne fonctionne **pas** sur le site.
+## Résultats et observations
 
-Avec une batterie de capacité $$C = 2000\ \text{mAh}$$ et un courant moyen
-mesuré de $$I_{\text{moy}} = 570\ \text{mA}$$, l'autonomie théorique vaut :
+Les différents essais nous ont permis d'observer le comportement du système et d'identifier les éventuels points à améliorer.
 
-$$
-t = \frac{C}{I_{\text{moy}}} = \frac{2000}{570} \approx 3{,}5\ \text{h}
-$$
+Les principaux critères d'évaluation étaient :
+- Le bon fonctionnement des déplacements.
+- La précision des mouvements commandés par le G-code.
+- La stabilité du module et de la palette.
+- La capacité à déplacer un objet sans le faire tomber.
 
-Mesurée : 3 h 30, critère non atteint (≥ 4 h). Piste : mise en veille du capteur
-entre deux déchets.
+<div style="border: 1px solid #f0d66b; border-left: 5px solid #e5b900; border-radius: 6px; padding: 15px; margin: 20px 0; background-color: #fff;">
 
-{% include graphique.html csv="assets/data/decharge-batterie.csv" titre="Décharge de la batterie" y="Tension (V)" %}
+  <p style="color: #c9a500; font-weight: bold; margin: 0 0 8px 0;">
+    Bilan
+  </p>
 
-{: .a_modifier }
-> Le graphique est tracé à partir du fichier `docs/assets/data/decharge-batterie.csv` :
-> première colonne pour l'axe X, une colonne par courbe, les noms des colonnes
-> servent de légende. Exportez vos mesures en CSV (tableur, moniteur série…),
-> placez le fichier dans `docs/assets/data/` et changez le nom dans l'include.
-> Options : `type="bar"` pour un histogramme, `type="scatter"` pour des points seuls.
+  <p style="margin: 0;">
+    La transformation de la fraiseuse CNC VEVOR 3018 en mini-transpalette nous a permis de détourner une machine initialement conçue pour l'usinage afin de lui donner une nouvelle fonction.
+    
+    Ce projet nous a fait travailler sur plusieurs domaines complémentaires : la conception 3D avec Fusion 360, la fabrication additive par impression 3D, la préparation du G-code avec Kiri:Moto et la commande des déplacements d'une machine CNC.
+    
+    Au-delà du résultat final, cette réalisation nous a permis de comprendre comment associer la conception mécanique et la programmation pour créer un système répondant à un objectif précis.
+  </p>
+</div>

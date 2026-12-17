@@ -122,6 +122,16 @@ Nous ne cherchons pas à développer un robot industriel, mais à montrer qu'une
 
 Le choix des objets manipulés, leur poids, leurs dimensions et le type de préhenseur dépendront des capacités réelles de la machine et des essais réalisés.
 
+### 6. Diagramme Fast
+
+```mermaid
+graph LR
+    A["Commander le déplacement"] --> B["Déplacer le mini-transpalette"]
+    B --> C["Se déplacer en avant / arrière"]
+    B --> D["Se déplacer à gauche / droite"]
+    B --> E["Transporter une charge"]
+```
+
 ## Le résultat attendu
 
 À la fin de cette semaine, nous souhaitons disposer d'un prototype fonctionnel de manipulateur d'objets basé sur la fraiseuse CNC VEVOR 3018.

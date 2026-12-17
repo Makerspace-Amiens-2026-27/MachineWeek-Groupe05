@@ -106,9 +106,18 @@ Nous avons commencé par concevoir notre dôme sur Fusion 360. Cette étape nous
 
 Une fois le modèle 3D terminé, nous l'avons importé dans Kiri:Moto afin de générer le G-Code pour son usinage sur la fraiseuse CNC VEVOR 3018.
 
-**Voici la méthode utilisée pour importer le modèle, configurer les paramètres d'usinage**
-
-*[Insérer ici les captures d'écran et les explications des différentes étapes de génération du G-code avec Kiri:Moto.]*
+<details>
+<summary style="cursor: pointer; font-weight: bold; color: #0e8a30;">
+    Voici la méthode utilisée pour importer le modèle, configurer les paramètres d'usinage
+</summary>
+<br>
+<iframe
+    src="../../assets/data/Réalisation dome.pdf"
+    width="100%"
+    height="600px"
+    style="border: 1px solid #ddd; border-radius: 6px;">
+</iframe>
+</details>
 
 Le programme G-code généré pour réaliser le dôme est disponible ci-dessous au format PDF.
 
@@ -130,22 +139,10 @@ Voici ensuite la simulation puis la réalisation de ce dôme :
 <video controls src="../../assets/videos/Enregistrementdecran.mp4" title="Simulation"></video>
 <video controls src="../../assets/videos/Realisationdome.mp4" title="Réalisation du dôme"></video>
 
-## Bilan de cette initiation
-
-Ces deux exercices nous ont permis de découvrir concrètement le fonctionnement d'une fraiseuse CNC et de mettre en pratique les premières connaissances acquises sur la machine.
-
-La réalisation du cœur nous a permis de nous familiariser avec le principe du fraisage, tandis que la création du dôme nous a permis d'aborder l'usinage de formes en volume.
-
-Nous avons ainsi pu comprendre les différentes étapes qui permettent de passer d'un modèle numérique à une pièce physique, en utilisant une machine pilotée par G-code.
-
-Cette initiation constitue une étape importante pour la suite de notre projet. En effet, nous souhaitons détourner cette même fraiseuse de son utilisation initiale afin de la transformer en manipulateur d'objets.
-
-La connaissance de ses déplacements, de son fonctionnement et de ses possibilités mécaniques sera donc essentielle pour concevoir et programmer notre futur système.
 
 <div style="border: 1px solid #f0d66b; border-left: 5px solid #e5b900; border-radius: 6px; padding: 15px; margin: 20px 0; background-color: #fff;">
 
-<p style="color: #c9a500; font-weight: bold; margin: 0 0 8px 0;">À retenir</p>
+<p style="color: #c9a500; font-weight: bold; margin: 0 0 8px 0;">Bilan</p>
 
 <p style="margin: 0;">Cette initiation nous a permis de prendre en main la fraiseuse CNC VEVOR 3018 à travers deux réalisations : un cœur et un dôme usinés dans de la mousse. Ces exercices nous ont donné les premières bases nécessaires pour comprendre et exploiter les déplacements de la machine dans le cadre de notre projet de manipulateur d'objets.</p>
-
 </div>

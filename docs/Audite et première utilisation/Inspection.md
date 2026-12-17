@@ -62,8 +62,3 @@ Cet incident a mis en évidence l'importance de vérifier les fixations mécaniq
   </p>
 
 </div>
-
-
-## Bilan de l'inspection
-
-L'inspection a été une étape essentielle avant de poursuivre le projet. Elle nous a permis d'identifier plusieurs défauts, de comprendre leurs conséquences sur le fonctionnement de la fraiseuse et d'effectuer les corrections nécessaires pour pouvoir continuer nos expérimentations dans de meilleures conditions.

@@ -98,8 +98,14 @@ M5
 
 <video controls src="../assets/videos/utilisation.mp4" title="Première utilisation" style="width: 100%; max-width: 700px; height: auto;"></video>
 
-## Bilan de la première utilisation
 
-Cette première utilisation nous a permis de découvrir le fonctionnement mécanique de la fraiseuse, de comprendre le rôle de ses trois axes et de nous familiariser avec la programmation en G-code.
+<div style="border: 1px solid #f0d66b; border-left: 5px solid #e5b900; border-radius: 6px; padding: 15px; margin: 20px 0; background-color: #fff;">
 
-Elle nous a également permis de mettre en évidence l'importance de la stabilité mécanique et de la bonne fixation des différents éléments pour garantir des déplacements précis.
+  <p style="color: #c9a500; font-weight: bold; margin: 0 0 8px 0;">
+    Bilan
+  </p>
+
+  <p style="margin: 0;">
+  Cette première utilisation nous a permis de découvrir le fonctionnement mécanique de la fraiseuse, de comprendre le rôle de ses trois axes et de nous familiariser avec la programmation en G-code.
+  </p>
+</div>
