@@ -9,7 +9,7 @@ permalink: /
 
 ## Bienvenue sur notre projet !
 
-Nous sommes une équipe de 5 étudiants en Bachelor Agritec. Dans le cadre de notre formation, nous participons à une semaine de projet au MakerSpace Amiens, aux côtés d'étudiants en Bachelor de UniLaSalle.
+Nous sommes une équipe de 5 étudiants en Bachelor Agritec. Dans le cadre de notre formation, nous participons à une semaine de projet au MakerSpace Amiens, aux côtés d'étudiants en Bachelor de UniLaSalle Amiens.
 
 <div style="border: 1px solid #f0d66b; border-left: 5px solid #e5b900; border-radius: 6px; padding: 15px; margin: 20px 0; background-color: #fff;">
 
