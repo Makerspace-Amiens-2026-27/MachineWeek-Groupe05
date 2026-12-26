@@ -36,7 +36,7 @@ Sur cette page, vous pourrez suivre notre démarche, découvrir nos objectifs, n
 <video
     controls
     src="assets/videos/MakerSpace(1).mp4"
-    title="Vidéo des déplacements"
+    title="Vidéo récapitulative"
     style="width: 100%; max-width: 700px; height: auto; display: block; margin: auto;">
 </video>
 
