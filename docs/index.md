@@ -33,6 +33,8 @@ Sur cette page, vous pourrez suivre notre démarche, découvrir nos objectifs, n
 [Notre dépôt GitHub]({{ site.gh_edit_repository }}){: .btn .btn-primary .fs-5 .mb-4 .mb-md-0 .mr-2 }
 [Les consignes et étapes du projet](https://doc.makerspace-amiens.fr/workshops/machine-week/){: .btn .fs-5 .mb-4 .mb-md-0 }
 
+## Vidéo récapitulative
+
 <video
     controls
     src="assets/videos/MakerSpace(1).mp4"
@@ -40,4 +42,9 @@ Sur cette page, vous pourrez suivre notre démarche, découvrir nos objectifs, n
     style="width: 100%; max-width: 700px; height: auto; display: block; margin: auto;">
 </video>
 
+## Notre logo
+
 ![Notre Logo](assets/images/Logo.png)
+  <p style="margin-top: -8px;">
+<i>Généré grace à Chat GPT, version : GPT-6</i>
+</p>
